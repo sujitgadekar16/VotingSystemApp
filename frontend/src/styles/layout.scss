@@ -1,0 +1,191 @@
+/* Layout Structure */
+:root {
+    --bg: #ffffff;
+    --text: #333333;
+    --primary: #3498db;
+    --header-bg: #f8f9fa;
+    --sidebar-bg: #ffffff;
+    --font-family: 'Inter', sans-serif;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-family);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-header {
+    height: 60px;
+    background-color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--primary);
+    }
+
+    .user-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid var(--primary);
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .avatar-placeholder {
+                width: 100%;
+                height: 100%;
+                background: var(--primary);
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+            opacity: 0.8;
+
+            &:hover {
+                opacity: 1;
+                color: var(--primary);
+            }
+        }
+    }
+}
+
+.main-content-wrapper {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+
+    &.horizontal {
+        flex-direction: column;
+    }
+}
+
+/* Sidebar styles are now in sidebar.scss, but we keep the container logic here if needed, 
+   or rely on sidebar.scss to handle the .app-sidebar class fully. 
+   For safety, we keep basic layout properties here that might interact with flex. */
+.app-sidebar {
+    /* Width and background handled by sidebar.scss based on context */
+    display: flex;
+    flex-direction: column;
+}
+
+.content-area {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.app-footer {
+    height: 40px;
+    background-color: var(--header-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--text);
+}
+
+/* Profile Modal Styles */
+.profile-modal {
+    width: 400px;
+
+    .profile-pic-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 3px solid var(--primary);
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .placeholder {
+                font-size: 3rem;
+                color: #aaa;
+            }
+        }
+
+        .upload-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 0.9rem;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .alert {
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+
+        &.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        &.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    }
+}
